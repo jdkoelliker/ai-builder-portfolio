@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kore Baseball Products — Investor Pitch 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/theme/white.min.css">
+
+<style>
+:root {
+  --navy:       #1B2A4A;
+  --navy-deep:  #0D1F35;
+  --red:        #CC2929;
+  --white:      #FFFFFF;
+  --off-white:  #F7F5F2;
+  --gray-light: #F2F2F2;
+  --gray-mid:   #999999;
+  --gray-dark:  #555555;
+  --black:      #1A1A1A;
+  --border:     #E5E5E5;
+  --green:      #2D7A3A;
+  --ice:        #CADCFC;
+  --font-head: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+}
+
+.reveal-viewport { background: var(--white); }
+.reveal .slides { font-family: var(--font-body); text-align: left; }
+.reveal .slides section {
+  height: 100%; padding: 0; box-sizing: border-box;
+  display: flex !important; flex-direction: column;
+}
+.reveal .progress { background: rgba(0,0,0,0.1); }
+.reveal .progress span { background: var(--red); }
+.reveal .controls { color: var(--navy); }
+.reveal .slide-number { font-family: var(--font-body); font-size: 11px; color: var(--gray-mid); background: transparent; bottom: 16px; right: 20px; }
+
+.slide { width: 100%; height: 100%; padding: 40px 52px 32px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.slide-dark { background: var(--navy); color: var(--white); }
+.slide-light { background: var(--white); color: var(--black); }
+
+.eyebrow { font-family: var(--font-body); font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin: 0 0 8px; }
+.slide-title { font-family: var(--font-head); font-size: 42px; line-height: 1.08; font-weight: 400; color: var(--black) !important; margin: 0; letter-spacing: -0.01em; }
+.slide-dark .slide-title { color: var(--white) !important; }
+.slide-divider { width: 100%; height: 1px; background: var(--border); margin: 14px 0 18px; flex-shrink: 0; }
+.slide-dark .slide-divider { background: rgba(202,220,252,0.2); }
+.slide-footer { margin-top: auto; padding-top: 10px; font-size: 9px; color: var(--gray-mid); font-family: var(--font-body); border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-shrink: 0; }
+.slide-dark .slide-footer { color: rgba(202,220,252,0.35); border-color: rgba(202,220,252,0.12); }
+
+.red-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--red); }
+
+/* Stat boxes */
+.stat-grid { display: grid; gap: 8px; }
+.stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.stat-box { background: var(--gray-light); padding: 16px 12px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.stat-box-dark { background: var(--navy-deep); padding: 16px 12px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.stat-num { font-family: var(--font-head); font-size: 36px; line-height: 1; color: var(--red); margin-bottom: 5px; }
+.stat-label { font-size: 9.5px; line-height: 1.4; color: var(--gray-dark); font-weight: 500; }
+.stat-box-dark .stat-label { color: var(--ice); }
+
+/* Icon cards */
+.icon-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; }
+.icon-card { background: var(--white); border: 1px solid var(--border); padding: 24px 22px; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,0.05); justify-content: flex-start; }
+.icon-card-icon { width: 32px; height: 32px; margin-bottom: 10px; color: var(--red); flex-shrink: 0; }
+.icon-card h3 { font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--black); margin: 0 0 8px; line-height: 1.3; }
+.icon-card p { font-size: 11px; line-height: 1.6; color: var(--gray-dark); margin: 0; }
+
+/* Feature list */
+.feature-list { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.feature-item { display: flex; gap: 0; }
+.feature-bar { width: 4px; background: var(--red); flex-shrink: 0; margin-right: 12px; }
+.feature-content h4 { font-family: var(--font-body); font-size: 12px; font-weight: 700; color: var(--black); margin: 0 0 3px; }
+.feature-content p { font-size: 11px; line-height: 1.55; color: var(--gray-dark); margin: 0; }
+
+/* Solution */
+.solution-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+.solution-panel { background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 24px; text-align: center; }
+.solution-tagline { font-family: var(--font-head); font-size: 26px; color: var(--white); line-height: 1.15; font-style: italic; }
+.product-line-note { font-size: 9px; color: var(--gray-mid); margin-top: 12px; letter-spacing: 0.5px; }
+
+/* Why now */
+.why-now-list { display: flex; flex-direction: column; gap: 0; flex: 1; }
+.why-now-item { display: flex; align-items: flex-start; gap: 18px; padding: 24px 0; border-bottom: 1px solid var(--border); flex: 1; }
+.why-now-item:last-child { border-bottom: none; }
+.why-num { background: var(--red); color: var(--white); font-family: var(--font-body); font-size: 12px; font-weight: 700; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.why-content h4 { font-family: var(--font-body); font-size: 13px; font-weight: 700; margin: 0 0 4px; color: var(--black); }
+.why-content p { font-size: 11px; line-height: 1.6; color: var(--gray-dark); margin: 0; }
+
+/* Comp table */
+.comp-table { width: 100%; border-collapse: collapse; flex: 1; }
+.comp-table th { font-family: var(--font-body); font-size: 10.5px; font-weight: 700; padding: 9px 12px; background: var(--gray-light); color: var(--black); text-align: center; border: 1px solid var(--border); }
+.comp-table th.kore-head { background: var(--navy); color: var(--white); }
+.comp-table td { padding: 10px 12px; font-size: 13px; text-align: center; border: 1px solid var(--border); color: var(--gray-dark); }
+.comp-table td.row-label { text-align: left; font-size: 10.5px; color: var(--gray-dark); font-weight: 500; }
+.comp-table tr:nth-child(even) td { background: var(--gray-light); }
+.comp-table td.kore-cell { background: #E8F0FB; color: var(--navy); font-weight: 700; font-size: 15px; }
+.check { color: var(--green); } .cross { color: var(--red); }
+.comp-note { margin-top: 10px; font-size: 10px; color: var(--gray-dark); font-style: italic; background: var(--gray-light); padding: 8px 12px; flex-shrink: 0; }
+
+/* Biz cards */
+.biz-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; }
+.biz-card { background: var(--gray-light); display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.biz-card-icon-row { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; background: var(--white); border-bottom: 1px solid var(--border); }
+.biz-card-icon { width: 26px; height: 26px; color: var(--red); flex-shrink: 0; }
+.biz-card-title { font-size: 12.5px; font-weight: 700; color: var(--black); }
+.biz-price-band { background: var(--red); color: var(--white); font-size: 9.5px; font-weight: 700; padding: 5px 16px; text-align: center; letter-spacing: 0.5px; }
+.biz-card-body { padding: 12px 16px; font-size: 10.5px; line-height: 1.6; color: var(--gray-dark); flex: 1; }
+.gift-callout { background: var(--navy); color: var(--white); padding: 10px 16px; display: flex; gap: 14px; align-items: flex-start; margin-top: 8px; flex-shrink: 0; }
+.gift-callout-label { font-size: 9px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; white-space: nowrap; padding-top: 1px; }
+.gift-callout-text { font-size: 10px; line-height: 1.55; color: var(--ice); }
+
+/* Traction */
+.traction-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
+.traction-channels h4 { font-size: 11.5px; font-weight: 700; color: var(--white); margin: 0 0 8px; }
+.traction-channels ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.traction-channels li { font-size: 10.5px; color: var(--ice); padding-left: 14px; position: relative; line-height: 1.5; }
+.traction-channels li::before { content: '·'; position: absolute; left: 0; color: var(--red); font-size: 14px; line-height: 1.2; }
+.traction-quote { background: var(--navy-deep); padding: 18px 20px; display: flex; align-items: center; }
+.traction-quote p { font-family: var(--font-head); font-size: 14.5px; font-style: italic; line-height: 1.5; color: var(--white); margin: 0; }
+
+/* GTM */
+.gtm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gtm-card { background: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.gtm-pct-band { background: var(--navy); text-align: center; padding: 10px; font-family: var(--font-head); font-size: 28px; color: var(--red); }
+.gtm-card-inner { padding: 12px 12px 14px; display: flex; flex-direction: column; align-items: center; flex: 1; }
+.gtm-icon { width: 30px; height: 30px; color: var(--navy); margin-bottom: 8px; }
+.gtm-card-title { font-size: 11.5px; font-weight: 700; color: var(--black); text-align: center; margin-bottom: 7px; }
+.gtm-card-body { font-size: 9.5px; line-height: 1.55; color: var(--gray-dark); text-align: center; }
+
+/* Financials */
+.financials-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; align-content: stretch; }
+.metrics-table-title { font-size: 12px; font-weight: 700; color: var(--black); margin-bottom: 8px; }
+.metric-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.metric-row:first-of-type { border-top: 1px solid var(--border); }
+.metric-label { color: var(--gray-dark); }
+.metric-value { font-weight: 700; color: var(--black); text-align: right; }
+.investor-panel { background: var(--navy); padding: 28px 28px; display: flex; flex-direction: column; justify-content: center; }
+.investor-panel h4 { font-family: var(--font-head); font-size: 19px; color: var(--white); margin: 0 0 10px; font-weight: 400; line-height: 1.2; }
+.investor-panel-divider { height: 1px; background: rgba(202,220,252,0.25); margin-bottom: 12px; }
+.investor-note { display: flex; gap: 8px; margin-bottom: 9px; font-size: 10.5px; line-height: 1.5; color: var(--ice); }
+.investor-note-num { color: var(--red); font-weight: 700; flex-shrink: 0; font-size: 11.5px; }
+
+/* Team */
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
+.team-card { background: var(--gray-light); display: flex; flex-direction: column; align-items: center; padding: 22px 22px 18px; }
+.team-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--white); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: var(--navy); }
+.team-name { font-size: 12.5px; font-weight: 700; color: var(--black); margin-bottom: 6px; text-align: center; }
+.team-bio { font-size: 10px; line-height: 1.55; color: var(--gray-dark); text-align: center; margin-bottom: 12px; }
+.team-divider { width: 100%; height: 1px; background: var(--border); margin-bottom: 10px; }
+.team-bullets { list-style: none; padding: 0; margin: 0; width: 100%; }
+.team-bullets li { font-size: 10px; color: var(--gray-dark); padding: 2px 0 2px 14px; position: relative; line-height: 1.45; }
+.team-bullets li::before { content: '·'; position: absolute; left: 0; color: var(--red); font-size: 14px; line-height: 1.05; }
+.team-footer-band { background: var(--red); color: var(--white); text-align: center; padding: 7px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.3px; margin-top: 10px; flex-shrink: 0; }
+
+/* Cover */
+.cover-layout { display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+.cover-left { display: flex; flex-direction: column; justify-content: center; padding-right: 40px; }
+.cover-right { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cover-title { font-family: var(--font-head); font-size: 58px; line-height: 1.0; color: var(--white) !important; margin: 14px 0 22px; letter-spacing: -0.02em; font-weight: 400; }
+.cover-sub { font-size: 12.5px; color: var(--ice); line-height: 1.7; }
+
+/* Ask */
+.ask-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; flex-shrink: 0; }
+.ask-box { background: var(--navy-deep); border: 1px solid rgba(202,220,252,0.2); padding: 14px 12px; text-align: center; }
+.ask-label { font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+.ask-value { font-family: var(--font-head); font-size: 26px; color: var(--white); line-height: 1.15; }
+.ask-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+.ask-funds h4 { font-size: 11.5px; font-weight: 700; color: var(--ice); margin: 0 0 10px; }
+.ask-funds ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.ask-funds li { font-size: 10.5px; color: var(--ice); padding-left: 14px; position: relative; line-height: 1.5; }
+.ask-funds li::before { content: '·'; position: absolute; left: 0; color: var(--red); font-size: 14px; line-height: 1.2; }
+.ask-quote { background: var(--navy-deep); padding: 18px 20px; display: flex; align-items: center; }
+.ask-quote p { font-family: var(--font-head); font-size: 13px; font-style: italic; line-height: 1.55; color: var(--ice); margin: 0; }
+.contact-line { margin-top: 12px; font-size: 9px; color: rgba(202,220,252,0.35); flex-shrink: 0; }
+
+.sam-band { background: var(--red); color: var(--white); padding: 9px 16px; font-size: 10.5px; font-weight: 700; margin-top: 8px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: COVER -->
+<section>
+<div class="slide slide-dark" style="padding-left: 59px;">
+  <div class="red-bar"></div>
+  <span class="eyebrow">Investor Pitch · 2026</span>
+  <div class="cover-layout">
+    <div class="cover-left">
+      <h1 class="cover-title">Backyard Baseball,<br>Perfected.</h1>
+      <p class="cover-sub">Kore Baseball Products<br>Salt Lake City, UT · Family-owned since 2014</p>
+    </div>
+    <div class="cover-right" style="opacity: 1;">
+      <img src="https://www.korebaseball.com/cdn/shop/files/DSC02852.jpg" alt="Kore Baseball product" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0;">
+    </div>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>1 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 2: PROBLEM -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">The Problem</div>
+  <h2 class="slide-title">Kids quit before they ever fall<br>in love with the game.</h2>
+  <div class="slide-divider"></div>
+  <div class="icon-card-grid">
+    <div class="icon-card">
+      <svg class="icon-card-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M5 8C7 5 10 4 12 4s5 1 7 4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M5 16c2 3 5 4 7 4s5-1 7-4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4.5 9C6 8.5 7 9.5 7.5 12 7 14.5 6 15.5 4.5 15" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19.5 9C18 8.5 17 9.5 16.5 12 17 14.5 18 15.5 19.5 15" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      <h3>Hard balls are scary</h3>
+      <p>A regulation baseball can travel 90+ mph off the bat. Parents are nervous, kids hesitate, and coaches spend time managing fear instead of building skills.</p>
+    </div>
+    <div class="icon-card">
+      <svg class="icon-card-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M4.93 4.93l14.14 14.14" stroke="currentColor" stroke-width="1.8"/></svg>
+      <h3>Wiffle balls aren't real</h3>
+      <p>The "safe" alternative is plastic and looks nothing like a baseball. You can't use a glove or build real technique. Kids know the difference — it doesn't feel authentic.</p>
+    </div>
+    <div class="icon-card">
+      <svg class="icon-card-icon" viewBox="0 0 24 24" fill="none"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <h3>No good middle ground</h3>
+      <p>Nothing on the market combines the authentic look and feel of a real baseball with the safety of a soft toy. That gap is exactly where Kore lives.</p>
+    </div>
+  </div>
+  <div style="background: var(--gray-light); padding: 9px 14px; margin-top: 8px; flex-shrink: 0;">
+    <p style="font-size: 10px; color: var(--gray-dark); font-style: italic; margin: 0;">Youth baseball injury rates have risen sharply — 60% of Tommy John surgeries are now performed on players aged 10–19.</p>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>2 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 3: SOLUTION -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">The Solution</div>
+  <h2 class="slide-title">A real baseball that's safe enough<br>for any backyard.</h2>
+  <div class="slide-divider"></div>
+  <div class="solution-layout">
+    <div>
+      <div style="font-size: 12.5px; font-weight: 700; color: var(--black); margin-bottom: 12px;">The Kore Baseball</div>
+      <div class="feature-list">
+        <div class="feature-item"><div class="feature-bar"></div><div class="feature-content"><h4>Cushioned core</h4><p>Absorbs impact. Kids don't fear getting hit. Coaches focus on skills, not fear.</p></div></div>
+        <div class="feature-item"><div class="feature-bar"></div><div class="feature-content"><h4>Hand-stitched leather cover</h4><p>Raised seams. Authentic look and feel. Works with a real glove.</p></div></div>
+        <div class="feature-item"><div class="feature-bar"></div><div class="feature-content"><h4>Full-size and weight</h4><p>Muscle memory transfers. This isn't a toy — it's a training tool.</p></div></div>
+        <div class="feature-item"><div class="feature-bar"></div><div class="feature-content"><h4>Works anywhere</h4><p>Ball field, backyard, indoors. The only baseball you need before age 10.</p></div></div>
+      </div>
+      <p class="product-line-note">Product line: Kore Baseball · Kore Softball · Kore Bat · SlideMVP</p>
+    </div>
+    <div class="solution-panel" style="padding: 0; overflow: hidden; position: relative;">
+      <img src="https://www.korebaseball.com/cdn/shop/files/DSC02867.jpg" alt="Kore Baseball close-up" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
+      <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(27,42,74,0.95)); padding: 24px;">
+        <div class="solution-tagline">"Real baseball.<br>No fear."</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>3 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 4: MARKET -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">Market Opportunity</div>
+  <h2 class="slide-title">A $17B market at a 6-year<br>participation high.</h2>
+  <div class="slide-divider"></div>
+  <div class="stat-grid stat-grid-4" style="margin-bottom: 8px;">
+    <div class="stat-box"><div class="stat-num">$17.2B</div><div class="stat-label">Global baseball equipment market (2023)</div></div>
+    <div class="stat-box"><div class="stat-num">$22B</div><div class="stat-label">Projected size by 2030 (3.6% CAGR)</div></div>
+    <div class="stat-box"><div class="stat-num">37%</div><div class="stat-label">North America's share of global market</div></div>
+    <div class="stat-box"><div class="stat-num">25.3M</div><div class="stat-label">Combined US baseball & softball participants</div></div>
+  </div>
+  <div class="stat-grid stat-grid-4" style="margin-bottom: 8px;">
+    <div class="stat-box"><div class="stat-num">8.9M</div><div class="stat-label">Casual players (MLB PLAY BALL, all-time high)</div></div>
+    <div class="stat-box"><div class="stat-num">+108%</div><div class="stat-label">Casual participation growth since 2014</div></div>
+    <div class="stat-box"><div class="stat-num">24.1%</div><div class="stat-label">Kids who play baseball (Aspen Institute)</div></div>
+    <div class="stat-box"><div class="stat-num">#3</div><div class="stat-label">Baseball's rank among youth team sports in the US</div></div>
+  </div>
+  <div class="sam-band">Our SAM: the ~9M casual youth baseball players aged 2–12 — the most underserved segment in the market today.</div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>4 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 5: TRACTION -->
+<section>
+<div class="slide slide-dark">
+  <div class="eyebrow">Traction</div>
+  <h2 class="slide-title">Proven product-market fit.<br>Built without institutional capital.</h2>
+  <div class="slide-divider"></div>
+  <div class="stat-grid stat-grid-4" style="margin-bottom: 12px;">
+    <div class="stat-box-dark"><div class="stat-num">200+</div><div class="stat-label">Retail doors nationally</div></div>
+    <div class="stat-box-dark"><div class="stat-num">12yr</div><div class="stat-label">Operating since 2014</div></div>
+    <div class="stat-box-dark"><div class="stat-num">2.1M</div><div class="stat-label">TikTok likes (organic)</div></div>
+    <div class="stat-box-dark"><div class="stat-num">11.5K</div><div class="stat-label">TikTok followers</div></div>
+  </div>
+  <div class="traction-bottom">
+    <div class="traction-channels">
+      <h4>Retail Partners & Channels</h4>
+      <ul>
+        <li>Nordstrom (every children's toy section)</li>
+        <li>J.Crew</li>
+        <li>200+ toy stores, sporting goods stores, boutiques</li>
+        <li>Faire wholesale marketplace</li>
+        <li>Amazon</li>
+        <li>korebaseball.com (DTC)</li>
+      </ul>
+    </div>
+    <div class="traction-quote" style="position: relative; overflow: hidden;">
+      <img src="https://www.korebaseball.com/cdn/shop/files/IMG_2465_480x480_03d7c1fb-d727-41de-b122-b98a7dc5d19b.webp" alt="Kore Baseball lifestyle" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25;">
+      <p style="position: relative; z-index: 1;">"We've proven product-market fit without paid marketing. Now we're ready to put fuel on a fire that's already burning."</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>5 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 6: BUSINESS MODEL -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">Business Model</div>
+  <h2 class="slide-title">Three channels. One positioning:<br>the perfect baseball gift.</h2>
+  <div class="slide-divider"></div>
+  <div class="biz-cards">
+    <div class="biz-card">
+      <div class="biz-card-icon-row">
+        <svg class="biz-card-icon" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.8"/><path d="M9 22V12h6v10" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div class="biz-card-title">Wholesale / Retail</div>
+      </div>
+      <div class="biz-price-band">~$5–7 wholesale</div>
+      <div class="biz-card-body">Primary revenue channel today. 200+ doors including Nordstrom and J.Crew. Strong gift-section placement in premium retail. Lower margin but high volume and brand credibility.</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-card-icon-row">
+        <svg class="biz-card-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div class="biz-card-title">Direct-to-Consumer</div>
+      </div>
+      <div class="biz-price-band">$10.95 retail</div>
+      <div class="biz-card-body">korebaseball.com. Full margin. Complete customer data. Highest strategic value. Currently underdeveloped — primary growth lever with investment.</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-card-icon-row">
+        <svg class="biz-card-icon" viewBox="0 0 24 24" fill="none"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="biz-card-title">Amazon</div>
+      </div>
+      <div class="biz-price-band">Amazon marketplace</div>
+      <div class="biz-card-body">Growing channel. Customer reviews build organic SEO and drive conversion. Strong reviews already in place. Minimal operational overhead.</div>
+    </div>
+  </div>
+  <div class="gift-callout">
+    <div class="gift-callout-label">Gift Market</div>
+    <div class="gift-callout-text">The Kore Baseball is a gift product. Baseball birthdays, Christmas, Father's Day, Little League awards, Easter baskets. At $10.95, it's an easy, confident purchase. Nordstrom placement confirms this positioning is credible in premium retail.</div>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>6 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 7: WHY NOW -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">Why Now</div>
+  <h2 class="slide-title">Three tailwinds converging.</h2>
+  <div class="slide-divider"></div>
+  <div class="why-now-list">
+    <div class="why-now-item">
+      <div class="why-num">01</div>
+      <div class="why-content">
+        <h4>Baseball is back.</h4>
+        <p>MLB's PLAY BALL initiative — involving all 30 MLB clubs, 120 MiLB teams, and 300+ US mayors — has driven casual participation to 8.9M players, an all-time high and +108% since 2014. Youth leagues are growing. The sport is having a cultural moment.</p>
+      </div>
+    </div>
+    <div class="why-now-item">
+      <div class="why-num">02</div>
+      <div class="why-content">
+        <h4>Safety is a purchase driver.</h4>
+        <p>Parents are more aware of youth sports injuries than ever. Demand for safer, protective gear is rising across all youth sports. Kore's cushioned core addresses this concern without sacrificing authenticity — a unique position in the market.</p>
+      </div>
+    </div>
+    <div class="why-now-item">
+      <div class="why-num">03</div>
+      <div class="why-content">
+        <h4>Premium gifting is strong.</h4>
+        <p>The market for intentional, quality children's gifts is robust. Kore already has placement in the same retail environments where discerning parents shop. The product is priced right, looks premium, and tells a clear story.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>7 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 8: COMPETITIVE -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">Competitive Landscape</div>
+  <h2 class="slide-title">Nothing else does what Kore does.</h2>
+  <div class="slide-divider"></div>
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th style="background: var(--gray-light); text-align: left;"></th>
+        <th>Hard Baseball</th><th>Wiffle Ball</th><th>Foam Ball</th>
+        <th class="kore-head">Kore Baseball</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="row-label">Authentic look &amp; feel</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="kore-cell check">✓</td></tr>
+      <tr><td class="row-label">Safe for young kids</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td><td class="kore-cell check">✓</td></tr>
+      <tr><td class="row-label">Works with a glove</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="kore-cell check">✓</td></tr>
+      <tr><td class="row-label">Builds real muscle memory</td><td class="check">✓</td><td class="cross">✗</td><td style="font-size:11px;color:var(--gray-dark)">Partial</td><td class="kore-cell check">✓</td></tr>
+      <tr><td class="row-label">Premium retail placement</td><td style="font-size:11px;color:var(--gray-dark)">Varies</td><td class="cross">✗</td><td class="cross">✗</td><td class="kore-cell check">✓</td></tr>
+      <tr><td class="row-label">Gift-worthy</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="kore-cell check">✓</td></tr>
+    </tbody>
+  </table>
+  <div class="comp-note">Kore's moat: hand-stitched leather + cushioned core is a unique physical combination. No direct competitor holds premium retail relationships at this price point.</div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>8 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 9: GTM -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">Go-To-Market · Use of Funds</div>
+  <h2 class="slide-title">From 200 retail doors to 1,000+.<br>Organic TikTok to paid scale.</h2>
+  <div class="slide-divider"></div>
+  <div class="gtm-grid">
+    <div class="gtm-card">
+      <div class="gtm-pct-band">35%</div>
+      <div class="gtm-card-inner">
+        <svg class="gtm-icon" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.8"/><path d="M9 22V12h6v10" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div class="gtm-card-title">Retail Expansion</div>
+        <div class="gtm-card-body">Target Dick's Sporting Goods, Target, and REI. Move from 200 to 1,000+ doors within 18 months. Nordstrom and J.Crew as proof of premium brand.</div>
+      </div>
+    </div>
+    <div class="gtm-card">
+      <div class="gtm-pct-band">30%</div>
+      <div class="gtm-card-inner">
+        <svg class="gtm-icon" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <div class="gtm-card-title">DTC Growth</div>
+        <div class="gtm-card-body">Invest in paid TikTok and Meta. Already 2.1M organic likes — paid amplification is the clear unlock. Build email list. Improve site conversion.</div>
+      </div>
+    </div>
+    <div class="gtm-card">
+      <div class="gtm-pct-band">20%</div>
+      <div class="gtm-card-inner">
+        <svg class="gtm-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div class="gtm-card-title">Product Expansion</div>
+        <div class="gtm-card-body">New SKUs: custom team designs, collegiate licenses, seasonal gift sets. SlideMVP training line. Each SKU shares existing DTC and retail infrastructure.</div>
+      </div>
+    </div>
+    <div class="gtm-card">
+      <div class="gtm-pct-band">15%</div>
+      <div class="gtm-card-inner">
+        <svg class="gtm-icon" viewBox="0 0 24 24" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="gtm-card-title">Operations & COGS</div>
+        <div class="gtm-card-body">Manufacturing scale to improve gross margin. Inventory management. Fulfillment infrastructure to support DTC and wholesale simultaneously.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>9 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 10: FINANCIALS -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">Financial Snapshot</div>
+  <h2 class="slide-title">Built lean. Ready to scale.</h2>
+  <div class="slide-divider"></div>
+  <div class="financials-layout">
+    <div>
+      <div class="metrics-table-title">Key Metrics</div>
+      <div class="metric-row"><span class="metric-label">Revenue</span><span class="metric-value">[Insert current run rate]</span></div>
+      <div class="metric-row"><span class="metric-label">YoY Growth</span><span class="metric-value">[Insert growth rate]</span></div>
+      <div class="metric-row"><span class="metric-label">Gross Margin</span><span class="metric-value">[Insert margin %]</span></div>
+      <div class="metric-row"><span class="metric-label">Units Sold (total)</span><span class="metric-value">[Insert lifetime units]</span></div>
+      <div class="metric-row"><span class="metric-label">Retail Doors</span><span class="metric-value">200+</span></div>
+      <div class="metric-row"><span class="metric-label">Prior Institutional Capital</span><span class="metric-value">$0 — Built with grit</span></div>
+    </div>
+    <div class="investor-panel">
+      <h4>What Investors<br>Should Know</h4>
+      <div class="investor-panel-divider"></div>
+      <div class="investor-note"><span class="investor-note-num">1.</span><span>No institutional capital raised — clean cap table, strong founder equity</span></div>
+      <div class="investor-note"><span class="investor-note-num">2.</span><span>12 years in market is proof of durability, not stagnation</span></div>
+      <div class="investor-note"><span class="investor-note-num">3.</span><span>Revenue is real and diversified across 3 channels</span></div>
+      <div class="investor-note"><span class="investor-note-num">4.</span><span>TikTok traction (2.1M likes organic) proves demand before any paid spend</span></div>
+      <div class="investor-note"><span class="investor-note-num">5.</span><span>This raise is a growth accelerator, not a lifeline</span></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>10 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 11: TEAM -->
+<section>
+<div class="slide slide-light">
+  <div class="eyebrow">The Team</div>
+  <h2 class="slide-title">Founders who have lived this product.</h2>
+  <div class="slide-divider"></div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+      </div>
+      <div class="team-name">[Co-Founder / CEO]</div>
+      <div class="team-bio">Baseball coach, father, product visionary. Decades of playing and coaching experience shaped every product decision.</div>
+      <div class="team-divider"></div>
+      <ul class="team-bullets"><li>Years of youth baseball coaching</li><li>Deep product development expertise</li><li>Passionate brand builder</li></ul>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+      </div>
+      <div class="team-name">[Co-Founder / COO]</div>
+      <div class="team-bio">Operations, retail, and logistics. Built the wholesale relationships from zero — Nordstrom, J.Crew, Faire.</div>
+      <div class="team-divider"></div>
+      <ul class="team-bullets"><li>Built from 0 to 200+ retail doors</li><li>Wholesale and Faire marketplace expert</li><li>Operations built for scale</li></ul>
+    </div>
+  </div>
+  <div class="team-footer-band">Family-owned and operated since 2014 · Salt Lake City, UT · Built with no outside capital</div>
+  <div class="slide-footer" style="border-top: none; margin-top: 8px;"><span>Kore Baseball Products · Confidential</span><span>11 / 12</span></div>
+</div>
+</section>
+
+<!-- SLIDE 12: THE ASK -->
+<section>
+<div class="slide slide-dark" style="padding-left: 59px;">
+  <div class="red-bar"></div>
+  <div class="eyebrow">The Ask</div>
+  <h2 class="slide-title">Join us in building the brand<br>behind America's backyard.</h2>
+  <div class="slide-divider"></div>
+  <div class="ask-boxes">
+    <div class="ask-box"><div class="ask-label">Raising</div><div class="ask-value">[$&nbsp;Amount]</div></div>
+    <div class="ask-box"><div class="ask-label">Equity</div><div class="ask-value">[X%]</div></div>
+    <div class="ask-box"><div class="ask-label">Milestone</div><div class="ask-value" style="font-size:18px;line-height:1.3;">1,000 retail doors + DTC at $[X]M run rate</div></div>
+  </div>
+  <div class="ask-bottom">
+    <div class="ask-funds">
+      <h4>Use of Funds</h4>
+      <ul>
+        <li>35% — Retail expansion (1,000 doors)</li>
+        <li>30% — DTC growth & paid social</li>
+        <li>20% — Product line expansion</li>
+        <li>15% — Operations & COGS improvement</li>
+      </ul>
+    </div>
+    <div class="ask-quote">
+      <p>"This started with kids who loved baseball so much they kept playing with a beat-up ball stuffed with whatever they could find. We built the product they deserved. Now we're building the company."</p>
+    </div>
+  </div>
+  <div class="contact-line">korebaseball.com · info@korebaseball.com · (801) 493-5719</div>
+  <div class="slide-footer"><span>Kore Baseball Products · Confidential</span><span>12 / 12</span></div>
+</div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: false,
+  progress: true,
+  controls: true,
+  center: false,
+  transition: 'fade',
+  transitionSpeed: 'fast',
+  width: 1280,
+  height: 720,
+  margin: 0,
+  minScale: 0.3,
+  maxScale: 2.0,
+});
+</script>
+</body>
+</html>
